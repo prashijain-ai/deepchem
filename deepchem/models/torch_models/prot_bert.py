@@ -1,7 +1,7 @@
 from transformers import BertForMaskedLM, BertForSequenceClassification, BertTokenizer, BertConfig, BertModel, PretrainedConfig
 import torch.nn as nn
 from deepchem.models.torch_models.hf_models import HuggingFaceModel
-from typing import Union
+from typing import Any, Union
 import torch
 from transformers.modeling_utils import PreTrainedModel
 
@@ -90,7 +90,7 @@ class ProtBERT(HuggingFaceModel):
                  cls_name: str = "LogReg",
                  classifier_net: Union[nn.Module, None] = None,
                  n_classes: int = 2,
-                 **kwargs) -> None:
+                 **kwargs: Any) -> None:
         """
        Parameters
        ----------
